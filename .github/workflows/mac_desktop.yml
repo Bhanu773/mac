@@ -4,7 +4,7 @@ on:
 
 jobs:
   macos-browser:
-    runs-on: macos-15
+    runs-on: macos-14
     timeout-minutes: 350
     steps:
       - name: Enable macOS VNC Screen Sharing
