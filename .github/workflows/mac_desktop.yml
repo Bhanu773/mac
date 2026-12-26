@@ -19,11 +19,13 @@ jobs:
 
       - name: Install noVNC & Cloudflare Tunnel
         run: |
-          brew install novnc websockify cloudflared
+          brew install cloudflared python3
+          git clone https://github.com/novnc/noVNC.git /tmp/noVNC
+          git clone https://github.com/novnc/websockify /tmp/noVNC/utils/websockify
 
       - name: Start Browser VNC & Show URL
         run: |
-          websockify --web=/opt/homebrew/opt/novnc/share/novnc 6080 localhost:5900 &
+          /tmp/noVNC/utils/novnc_proxy --vnc localhost:5900 --listen 6080 &
           sleep 3
           cloudflared tunnel --url http://localhost:6080 --no-autoupdate > tunnel.log 2>&1 &
           sleep 8
