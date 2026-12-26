@@ -9,7 +9,7 @@ jobs:
     steps:
       - name: Enable macOS VNC Screen Sharing
         run: |
-          sudo dscl . -passwd /Users/runner "${{ secrets.VNC_PASSWORD }}"
+          sudo sysadminctl -addUser vncuser -password "${{ secrets.VNC_PASSWORD }}" -admin
           sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart \
             -activate -configure -access -on \
             -configure -allowAccessFor -allUsers \
