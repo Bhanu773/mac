@@ -1,0 +1,30 @@
+name: Free macOS Desktop
+on:
+  workflow_dispatch:
+
+jobs:
+  macos-gui:
+    runs-on: macos-15
+    timeout-minutes: 350
+    steps:
+      - name: Install and Connect Tailscale
+        run: |
+          brew install tailscale
+          sudo tailscaled &
+          sleep 5
+          sudo tailscale up --authkey=${{ secrets.TS_AUTHKEY }} --hostname=github-mac
+
+      - name: Enable macOS VNC Screen Sharing
+        run: |
+          sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart \
+            -activate -configure -access -on \
+            -configure -allowAccessFor -allUsers \
+            -configure -privs -all \
+            -configure -clientopts -setvnclegacy -vnclegacy yes \
+            -configure -clientopts -setvncpw -vncpw "${{ secrets.VNC_PASSWORD }}" \
+            -restart -agent -menu
+
+      - name: Show Tailscale IP & Keep Alive
+        run: |
+          echo "Connect VNC Viewer to IP: $(tailscale ip -4)"
+          sleep 20000
