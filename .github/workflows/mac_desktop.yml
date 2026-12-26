@@ -17,11 +17,13 @@ jobs:
             -configure -clientopts -setvncpw -vncpw "${{ secrets.VNC_PASSWORD }}" \
             -restart -agent -menu
 
-      - name: Install noVNC & Cloudflare Tunnel
+      - name: Install noVNC & Cloudflare Tunnel (Fast)
         run: |
-          brew install cloudflared python3
-          git clone https://github.com/novnc/noVNC.git /tmp/noVNC
-          git clone https://github.com/novnc/websockify /tmp/noVNC/utils/websockify
+          curl -fsSL https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-darwin-amd64.tgz -o /tmp/cloudflared.tgz
+          tar -xzf /tmp/cloudflared.tgz -C /usr/local/bin
+          chmod +x /usr/local/bin/cloudflared
+          git clone --depth 1 https://github.com/novnc/noVNC.git /tmp/noVNC
+          git clone --depth 1 https://github.com/novnc/websockify /tmp/noVNC/utils/websockify
 
       - name: Start Browser VNC & Show URL
         run: |
